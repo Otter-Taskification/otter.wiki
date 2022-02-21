@@ -42,4 +42,10 @@ cmake --build .
  otterTraceEnd();
 ```
 
-# Post-processing the trace file
+4. Annotate where required
+
+5. Re-compile and link to Otter RTL
+
+6. Run annotated executable to obtain trace file
+
+7. Post-process for report & task graph
