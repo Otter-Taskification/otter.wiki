@@ -37,3 +37,5 @@ cmake --build .
  otterParallelEnd();
  otterTraceEnd();
 ```
+
+# Post-processing the trace file
