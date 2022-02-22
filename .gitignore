@@ -1,0 +1,13 @@
+*.csv
+*.txt
+*.log
+*.pdf
+*.gv
+*.ps
+*.png
+*.svg
+*.dot
+*.sh
+
+/workspace.code-workspace
+/.vscode/
