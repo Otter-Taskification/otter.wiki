@@ -1,4 +1,4 @@
-# Introduction
+# [Introduction](https://github.com/Otter-Taskification/otter/wiki/Introduction)
 
 [Overview](https://github.com/Otter-Taskification/otter/wiki/Introduction#overview)
 
