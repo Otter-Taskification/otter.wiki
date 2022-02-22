@@ -4,7 +4,7 @@
 
 [API Structure](https://github.com/Otter-Taskification/otter/wiki/Introduction#api-structure)
 
-[Using The API](https://github.com/Otter-Taskification/otter/wiki/Introduction#using-the-api)
+[Workflow](https://github.com/Otter-Taskification/otter/wiki/Introduction#workflow)
 
 # Examples
 
