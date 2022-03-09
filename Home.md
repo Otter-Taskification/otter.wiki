@@ -26,11 +26,13 @@ The Otter toolset is comprised of 3 primary components:
 
 ## Issues, Questions and Feature Requests
 
-Please post any of the above [here](https://github.com/Otter-Taskification/otter/issues).
+For **Otter-Serial** or **Otter-OMPT**, please post [here](https://github.com/Otter-Taskification/otter/issues).
+
+For **PyOtter**, please post [here](https://github.com/Otter-Taskification/pyotter/issues).
 
 ## Licensing
 
-Otter is released under the BSD 3-clause license. See [LICENSE](license) for details.
+Otter is released under the BSD 3-clause license. See [LICENCE](LICENCE) for details.
 
 Copyright (c) 2021, Adam Tuft
 All rights reserved.
