@@ -10,9 +10,15 @@ This wiki introduces the Otter toolset and explains how to use features above.
 
 ## Otter Toolset
 
-The Otter toolset is comprised of 3 primary components:
+The Otter toolset includes:
 
-### Otter-Serial
+- [**Otter-Serial**](Otter-Serial): an API and runtime library for annotating & tracing the structure of a serial target application.
+<!-- -  in order to facilitate data-driven parallelisation of the target. -->
+- [**Otter-OMPT**](Otter-OMPT): an OMPT tool for non-invasive tracing of the loop/task-based structure of OpenMP 5.x programs.
+<!-- - , allowing HPC developers to observe OpenMP program structure from the perspective of the OpenMP runtime. -->
+- [**PyOtter**](PyOtter): The visualisation & reporting tool for use with Otter trace data.
+
+<!-- ### Otter-Serial
 
 **Otter-Serial** provides an API and runtime library allowing HPC developers to annotate and trace the structure of serial code in order to facilitate data-driven parallelisation of the target application. Using the API, developers may annotate regions of code which are candidates for parallelisation as well as task regions, loops and synchronisation constraints. By re-compiling and linking the annotated executable to the `otter-serial` library, the loop- or task-based structure of the annotated code can be traced at runtime. The recorded trace may then be used to visualise the annotated code as a directed graph and to recommend a parallelisation strategy.
 
@@ -22,7 +28,86 @@ The Otter toolset is comprised of 3 primary components:
 
 ### PyOtter
 
-**PyOtter** is Otter's post-processing tool. It visualises Otter trace data in the form of a directed graph and produces a report summarising the structure of the target application. When used with Otter-Serial, PyOtter can also recommend strategies for parallelising the serial target application.
+**PyOtter** is Otter's post-processing tool. It visualises Otter trace data in the form of a directed graph and produces a report summarising the structure of the target application. When used with Otter-Serial, PyOtter can also recommend strategies for parallelising the serial target application. -->
+
+## Installation Guide
+
+This serction provides instructions on installing Otter's pre-requisites, building the Otter-Serial & Otter-OMPT runtime libraries and obtaining the PyOtter visualisation & reporting tool.
+
+### Pre-requisites
+
+The Otter toolset has two pre-requisites which must be installed before Otter can be build & used:
+
+- [OTF2 v2.3](https://zenodo.org/record/4682684) (required by all Otter components)
+- [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) (required by PyOtter)
+
+A recent version of CMake is also required to build Otter itself.
+
+### Installing OTF2
+
+Otter depends on [OTF2 v2.3](https://zenodo.org/record/4682684). Full installation instructions for OTF2 are included with the OTF2 source. For Otter's purposes, OTF2 should be compiled as a shared library and installed to a location specified by the user-supplied `OTF2_INSTALL_DIR` variable using the following commands:
+
+    wget https://zenodo.org/record/4682684/files/otf2-2.3.tar.gz
+    tar -xzvf otf2-2.3.tar.gz && cd otf2-2.3
+    ./configure --enable-shared --prefix=$OTF2_INSTALL_DIR
+    make && make install
+
+This installation includes the OTF2 python package within the `OTF2_INSTALL_DIR` folder. For this package to be available to PyOtter, its directory must be added to the `PYTHONPATH` environment variable as follows:
+
+    export PYTHONPATH=${PYTHONPATH}:${OTF2_INSTALL_DIR}/lib/python3.x/site-packages
+
+where `3.x` should be replaced with the python version in use. It is recommended to append this line to the users `~/.bashrc` or equivalent.
+
+### Installing `python-igraph`
+
+The following command will install `python-igraph` v. 0.9.1 from the Python Package Index locally for the user only:
+
+    pip install --user python-igraph==0.9.1
+
+### Building Otter
+
+To build the Otter-Serial and Otter-OMPT components, first obtain the latest version of the Otter repository:
+
+    git clone -b dev https://github.com/Otter-Taskification/otter.git
+
+Otter uses CMake to perform an out-of-source build:
+
+    mkdir otter/build && cd otter/build
+    cmake -DCMAKE_C_COMPILER=clang \
+        -DCMAKE_INSTALL_PREFIX=<preferred-install-dir> \
+        -DOTF2_INCLUDE_DIR=<otf2-include-dir> \
+        -DOTF2_LIB_DIR=<otf2-library-dir> \
+        ../
+
+This results in two shared libraries being created in `lib/`:
+
+    $ ls lib/
+    libotter-ompt.so  libotter-serial.so
+
+To install Otter:
+
+```
+cmake --build . --target install --config Debug
+```
+
+### Installing PyOtter
+
+The latest version of PyOtter is obtained by running:
+
+    git clone -b dev https://github.com/Otter-Taskification/pyotter.git
+    pip install pyotter/
+
+<!-- ```
+git clone https://github.com/adamtuft/otter.git && cd otter
+git checkout dev
+mkdir build && cd build
+cmake -DCMAKE_C_COMPILER=clang \
+    -DCMAKE_INSTALL_PREFIX=<preferred-install-dir> \
+    -DOTF2_INCLUDE_DIR=<otf2-include-dir> \
+    -DOTF2_LIB_DIR=<otf2-library-dir> \
+    ../
+cmake --build . && cmake --install .
+``` -->
 
 ## Issues, Questions and Feature Requests
 
