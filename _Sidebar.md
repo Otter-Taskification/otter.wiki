@@ -6,7 +6,7 @@ Getting Started
 
 # [Otter-Serial](Otter-Serial)
 
-## [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
+### [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
 
 [Overview](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#overview)
 
@@ -14,7 +14,7 @@ Getting Started
 
 [Workflow](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#workflow)
 
-## [Tutorial]()
+### [Tutorial]()
 
 Pre-requisites
 
@@ -24,16 +24,16 @@ Compiling & Executing Annotated Program
 
 Post-processing
 
-## Examples
+### Examples
 
 [Fibonacci](https://github.com/Otter-Taskification/otter/wiki/A-Simple-Example:-Fibonacci)
 
 # [Otter-OMPT](Otter-OMPT)
 
-## Introduction
+### Introduction
 
-## Tutorial
+### Tutorial
 
-## Examples
+### Examples
 
 [Fibonacci]
