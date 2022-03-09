@@ -40,17 +40,17 @@ The nodes of this graph represent the different OpenMP constructs that Otter can
 
 ## Getting Started
 
-### Prerequisites
+<!-- ### Prerequisites
 
 The following dependencies should be installed before building Otter:
 
 - A recent version of a compiler supporting OMPT, such as Clang or Intel's one-API compilers.
 - [OTF2 v2.3](https://zenodo.org/record/4682684)
-- [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/)
+- [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) -->
 
 ### Building Otter
 
-To build the runtime tool and install post-processing python components:
+<!-- To build the runtime tool and install post-processing python components:
 
 ```bash
 git clone https://github.com/adamtuft/otter.git && cd otter
@@ -63,7 +63,7 @@ cmake -DCMAKE_C_COMPILER=clang \
     ../
 cmake --build . && cmake --install .
 pip install ../src/python/
-```
+``` -->
 
 The `OTF2_INCLUDE_DIR` and `OTF2_LIB_DIR` arguments should point to the include and library directories for OTF2. The default values assumed by Otter are `/opt/otf2/include` and `/opt/otf2/lib`.
 
@@ -113,40 +113,3 @@ OTTER_TRACE_FOLDER=/home/adam/otter/trace/otter_trace.[pid]
 ```
 
 By default, Otter writes a trace to `trace/otter_trace.[pid]` - the location and name of the trace can be set with the `OTTER_TRACE_PATH` and `OTTER_TRACE_NAME` environment variables.
-
-The contents of the trace can be converted into a graph with:
-
-```bash
-python3 -m otter trace/otter_trace.[pid]/otter_trace.[pid].otf2 -o graph.dot
-```
-
-The graph, saved to `graph.dot`, can then be visualised using the `dot` command line tool included with [Graphviz](https://graphviz.org/) or a graph visualisation tool such as [yEd-Desktop or yEd-Live](https://www.yworks.com/\#products).
-
-## Future Work
-
-The future direction of development may include, in no particular order:
-
-- [ ] Record and visualise actual work done per task.
-- [ ] Automatic detection of the critical path.
-- [ ] Support for MPI+OpenMP applications.
-- [ ] Support for GPU-offloaded tasks.
-- [ ] Stronger graph visualisation capabilities.
-
-## Contributing
-
-Contributions are welcome! If you would like to contribute, please fork the repository and use the `contributions` branch. There is no specific style guide, although I would be grateful if you could code in a style consistent with that of the main project.
-
-## Issues, Questions and Feature Requests
-
-Please post any of the above here: https://github.com/adamtuft/otter/issues
-
-## Licensing
-
-Otter is released under the BSD 3-clause license. See [LICENSE](LICENSE) for details.
-
-Copyright (c) 2021, Adam Tuft
-All rights reserved.
-
-## Acknowledgements
-
-Otter was conceived and developed as the subject of a final project and dissertation for the the [Scientific Computing and Data Analysis MSc](https://miscada.phyip3.dur.ac.uk/) (MISCADA) at Durham University, UK. The author is grateful for the guidance and support of his supervisor Prof. Tobias Weinzierl and for the invaluable assistance provided by Dr. Holger Schulz.

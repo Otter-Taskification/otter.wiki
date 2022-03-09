@@ -32,11 +32,11 @@ The Otter toolset includes:
 
 ## Installation Guide
 
-This serction provides instructions on installing Otter's pre-requisites, building the Otter-Serial & Otter-OMPT runtime libraries and obtaining the PyOtter visualisation & reporting tool.
+This section explains how to install Otter's pre-requisites, build the Otter-Serial & Otter-OMPT runtime libraries and obtain the PyOtter visualisation & reporting tool.
 
 ### Pre-requisites
 
-The Otter toolset has two pre-requisites which must be installed before Otter can be build & used:
+Otter has two pre-requisites which must be installed before Otter itself can be build & used:
 
 - [OTF2 v2.3](https://zenodo.org/record/4682684) (required by all Otter components)
 - [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) (required by PyOtter)
@@ -49,14 +49,14 @@ Otter depends on [OTF2 v2.3](https://zenodo.org/record/4682684). Full installati
 
     wget https://zenodo.org/record/4682684/files/otf2-2.3.tar.gz
     tar -xzvf otf2-2.3.tar.gz && cd otf2-2.3
-    ./configure --enable-shared --prefix=$OTF2_INSTALL_DIR
+    ./configure --enable-shared --prefix=${OTF2_INSTALL_DIR}
     make && make install
 
 This installation includes the OTF2 python package within the `OTF2_INSTALL_DIR` folder. For this package to be available to PyOtter, its directory must be added to the `PYTHONPATH` environment variable as follows:
 
     export PYTHONPATH=${PYTHONPATH}:${OTF2_INSTALL_DIR}/lib/python3.x/site-packages
 
-where `3.x` should be replaced with the python version in use. It is recommended to append this line to the users `~/.bashrc` or equivalent.
+where `3.x` should be replaced with the python version in use. It is recommended to append this line to the user's `~/.bashrc` or equivalent.
 
 ### Installing `python-igraph`
 
@@ -64,7 +64,7 @@ The following command will install `python-igraph` v. 0.9.1 from the Python Pack
 
     pip install --user python-igraph==0.9.1
 
-### Building Otter
+### Building Otter-Serial and Otter-OMPT
 
 To build the Otter-Serial and Otter-OMPT components, first obtain the latest version of the Otter repository:
 
@@ -78,6 +78,7 @@ Otter uses CMake to perform an out-of-source build:
         -DOTF2_INCLUDE_DIR=<otf2-include-dir> \
         -DOTF2_LIB_DIR=<otf2-library-dir> \
         ../
+    cmake --build . 
 
 This results in two shared libraries being created in `lib/`:
 
@@ -87,7 +88,7 @@ This results in two shared libraries being created in `lib/`:
 To install Otter:
 
 ```
-cmake --build . --target install --config Debug
+cmake --install .
 ```
 
 ### Installing PyOtter
