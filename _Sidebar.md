@@ -4,15 +4,15 @@ About
 
 Getting Started
 
-# Otter-Serial
+# [Otter-Serial](Otter-Serial)
 
-## [Introduction](https://github.com/Otter-Taskification/otter/wiki/Introduction)
+## [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
 
-[Overview](https://github.com/Otter-Taskification/otter/wiki/Introduction#overview)
+[Overview](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#overview)
 
-[API Structure](https://github.com/Otter-Taskification/otter/wiki/Introduction#api-structure)
+[API Structure](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#api-structure)
 
-[Workflow](https://github.com/Otter-Taskification/otter/wiki/Introduction#workflow)
+[Workflow](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#workflow)
 
 ## [Tutorial]()
 
@@ -28,7 +28,7 @@ Post-processing
 
 [Fibonacci](https://github.com/Otter-Taskification/otter/wiki/A-Simple-Example:-Fibonacci)
 
-# Otter-OMPT
+# [Otter-OMPT](Otter-OMPT)
 
 ## Introduction
 
