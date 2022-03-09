@@ -1,4 +1,4 @@
-# Otter - An OMPT Tool for Tracing OpenMP Tasks
+# Otter Project Wiki
 
 Developed under the [ExCALIBUR task parallelism cross-cutting research theme](https://excalibur.ac.uk/projects/exposing-parallelism-task-parallelism/), Otter is a tool designed to facilitate data-driven parallelisation of serial code. Otter allows HPC developers to:
 
