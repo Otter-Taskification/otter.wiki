@@ -1,6 +1,6 @@
 # [Home](Home)
 
-About
+[Installation](Home/#installation-guide)
 
 Getting Started
 
