@@ -42,7 +42,7 @@ The nodes of this graph represent the different OpenMP constructs that Otter can
 
 See the [installation guide](Home/#installation-guide) for building & installing Otter.
 
-Tracing a target application `omp-demo` is as simple as:
+Tracing a target OpenMP application `omp-demo` is as simple as:
 
 ```bash
 OMP_TOOL_LIBRARIES=<otter-install-prefix>/lib/libotter-ompt.so ./omp-demo
