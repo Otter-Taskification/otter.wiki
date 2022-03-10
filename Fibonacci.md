@@ -1,16 +1,5 @@
 This is a simple example program for calculating the nth Fibonacci number annotated with the Otter API.
 
-### Compilation
-
-To compile and run this example from the root of the Otter repository:
-
-```sh
-gcc -v src/otter/examples/otter-serial-fib.c -Iinclude/ -Lbuild/lib -L/opt/otf2/lib -lotter-serial -lotf2 -o fib
-LD_PRELOAD="/opt/otf2/lib/libotf2.so build/lib/libotter-serial.so" ./fib 5
-```
-
-By default, this will produce a trace of the executed program in the `trace/` subfolder.
-
 ### Annotated Source Code
 
 ```c
