@@ -1,4 +1,5 @@
 | Option | Description | Default
-| --- | --- | --- |
-| `WITH_EXAMPLES` | Generate and build examples for demonstrating Otter | Disabled |
-| `WITH_TESTS` | Generate and build tests | Disabled |
+| --- | --- | --- | --- |
+| `-DWITH_EXAMPLES=[ON|OFF]` | Generate and build examples for demonstrating Otter | Off
+| `WITH_TESTS=[ON|OFF]` | Generate and build tests | Off
+| `BUILD_SHARED_LIBS=[ON|OFF]` | Build using shared libraries | On
