@@ -83,10 +83,14 @@ Otter uses CMake to perform an out-of-source build:
 
     mkdir otter/build && cd otter/build
     cmake ../
+
+Additional configuration options are documented [here](Otter-CMake-Build-Options).
+
+In particular, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which supports OpenMP 5.0 and the OMPT interface (see [pre-requisites](#pre-requisites)). If OTF2 was installed to a non-default location, this should be specified with `-DOTF2_INSTALL_DIR=`.
+
+To build and install Otter:
+
     cmake --build . 
-
-Additional configuration options are documented [here](Otter-CMake-Build-Options). In particular, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which supports OpenMP 5.0 and the OMPT interface (see [pre-requisites](#pre-requisites)). To install Otter:
-
     cmake --install .
 
 The installation path can be overridden with the `--prefix` option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h`.
