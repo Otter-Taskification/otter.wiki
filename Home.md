@@ -91,9 +91,9 @@ In particular, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which 
 To build and install Otter:
 
     cmake --build . 
-    cmake --install .
+    cmake --install . [--prefix /path/to/install]
 
-The installation path can be overridden with the `--prefix` option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h`.
+The installation path can be overridden with the `--prefix` installation option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h`.
 
 ### Installing PyOtter
 
