@@ -8,8 +8,6 @@
 
 [Licence](LICENCE)
 
-Getting Started
-
 # [Otter-Serial](Otter-Serial)
 
 ### [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
