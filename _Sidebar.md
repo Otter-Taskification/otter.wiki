@@ -10,15 +10,15 @@
 
 # [Otter-Serial](Otter-Serial)
 
-### [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
+<!-- ### [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
 
 [Overview](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#overview)
 
 [API Structure](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#api-structure)
 
-[Workflow](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#workflow)
+[Workflow](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#workflow) -->
 
-### [Tutorial]()
+<!-- ### [Tutorial]()
 
 Pre-requisites
 
@@ -30,14 +30,14 @@ Post-processing
 
 ### Examples
 
-[Fibonacci](https://github.com/Otter-Taskification/otter/wiki/A-Simple-Example:-Fibonacci)
+[Fibonacci](https://github.com/Otter-Taskification/otter/wiki/A-Simple-Example:-Fibonacci) -->
 
 # [Otter-OMPT](Otter-OMPT)
 
-### Introduction
+<!-- ### Introduction
 
 ### Tutorial
 
 ### Examples
 
-[Fibonacci]
+[Fibonacci] -->
