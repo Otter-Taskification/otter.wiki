@@ -4,22 +4,165 @@ As part of the [ExCALIBUR cross-cutting task parallelism research theme](https:/
 
 [This video](https://www.youtube.com/watch?v=XR6mRvD7-Cg) explains the vision behind the Otter API.
 
-### Contents
+## The Otter-Serial API
 
-[Using Otter-Serial](#using-otter-serial)
+The API exposes functionality for tracing the structure of a serial program.
 
-[Examples](#examples)
+Before the API can be used it must be initialised with `otterTraceInitialise()` and when tracing is complete it must be finalised with `otterTraceFinalise()`.
 
-# Using Otter-Serial
+The following pairs of functions exist for annotating the start and end of specific code regions:
 
-### 1. Annotate a target application
+```c
+void otterParallel[Begin|End](void);
+void otterTask[Begin|End](void);
+void otterTaskSingle[Begin|End](void);
+void otterLoop[Begin|End](void);
+void otterLoopIteration[Begin|End](void);
+```
+
+The `otterSynchroniseChildTasks()` function specifies a task synchronisation constraint which synchronises all immediate child tasks of the innermost enclosing task or parallel region at that point. This is equivalent to the OpenMP `taskwait` barrier.
+
+The `otterSynchroniseDescendantTasks[Begin|End]()` functions may be used to annotate a region within which all descendant tasks of the innermost enclosing task or parallel region must be complete before execution can continue. This is equivalent to the OpenMP `taskgroup` construct.
+
+## Using Otter-Serial
+
+This page explains how to use Otter to annotate and trace the structure of a simple [example program](Fibonacci) which calculates the nth Fibonacci number.
+
+The serial program to be parallelised is:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int fib(int n);
+
+int main(int argc, char *argv[]) {
+
+    if (argc != 2) {
+        fprintf(stderr, "usage: %s n\n", argv[0]);
+        return 1;
+    }
+
+    int n = atoi(argv[1]);
+    int fibn = 0;
+
+    // The main calculation which we'd like to parallelise
+    fibn = fib(n);
+
+    printf("f(%d) = %d\n", n, fibn);
+
+    return 0;
+}
+
+int fib(int n) {
+    if (n<2) return n;
+    int i, j;
+
+    // Each call to fib() spawns 2 further calls
+    i = fib(n-1);
+    j = fib(n-2);
+
+    // Output dependency on i and j
+    return i+j;
+}
+```
+
+### 1. Annotate the target application
+
+The Otter API is defined in `otter-serial.h` which is installed at the same time as the Otter-Serial library.
+
+Before the API can be used it must be initialised with `otterTraceInitialise()` and it must be finalised with `otterTraceFinalise()` immediately before the program exits. All call to the API must occur between these initialisaion & finalisation calls. The API can therefore be initialised in this way:
+
+```c
+#include <otter-serial.h>
+
+int main(int argc, char *argv[]) {
+
+    otterTraceInitialise();
+
+    // Main body of program
+    {
+        fibn = fib(n);
+    }
+
+    otterTraceFinalise();
+
+    return 0;
+}
+```
+
+Each section of code which is a candidate for parallelisation should be wrapped by calls to `otterParallel[Begin|end]()` e.g.
+
+```c
+otterTraceInitialise();
+otterParallelBegin();
+{
+    fibn = fib(n);
+}
+otterParallelEnd();
+otterTraceFinalise();
+```
+
+Use `otterTaskSingle[Begin|End]()` to indicate code which can be considered as a task that must be executed by a single thread, such as the first call to `fib()` which begins the calculation:
+
+```c
+otterTraceInitialise();
+otterParallelBegin();
+{
+    otterTaskSingleBegin();
+        fibn = fib(n);
+    otterTaskSingleEnd();
+}
+otterParallelEnd();
+otterTraceFinalise();
+```
+
+Use `otterTask[Begin|End]()` to indicate code which can be considered as a task. In this example, each recursive call to `fib()` can be considered as a task. In addition, because there is an output dependency on `i` and `j`, each call to `fib()` must wait for the result of the tasks it spawns. This constraint is specified with `otterSynchroniseChildTasks()`:
+
+```c
+int fib(int n) {
+    if (n<2) return n;
+    int i, j;
+
+    otterTaskBegin();
+        i = fib(n-1);
+    otterTaskEnd();
+
+    otterTaskBegin();
+        j = fib(n-2);
+    otterTaskEnd();
+
+    otterSynchroniseChildTasks();
+    return i+j;
+}
+```
 
 ### 2. Compile the annotated target
 
+The annoted program `fib.c` can be compiled with:
+
+```
+clang fib.c -lotf2 -lotter-serial -o fib
+```
+
+Use `-L/path/to/library` to specify the installation directories for OTF2 and Otter-Serial if these were not installed to a standard location. The defaults are `/opt/otf2/lib` for OTF2 and `/usr/local/lib` for Otter-Serial.
+
 ### 3. Obtain a trace
 
-### 4. Process a trace
+Running the annotated executable will cause a trace to be generated. By default, trace files are written to `trace/`. If either OTF2 or Otter-Serial cannot be loaded, use the `LD_LIBRARY_PATH` environment variable to specify their location at runtime e.g.:
+
+```
+LD_LIBRARY_PATH=/opt/otf2/lib ./fib 5
+```
+
+The program will report the location of the generated trace file:
+
+```
+OTTER_TRACE_FOLDER=trace/otter_trace.[pid]
+```
 
 # Examples
 
 [Fibonacci](Fibonacci)
+
+### Next: [processing the trace with PyOtter](PyOtter).
