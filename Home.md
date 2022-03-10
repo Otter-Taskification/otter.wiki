@@ -41,7 +41,7 @@ Otter has two pre-requisites which must be installed before Otter itself can be 
 - [OTF2 v2.3](https://zenodo.org/record/4682684) (required by all Otter components)
 - [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) (required by PyOtter)
 
-A recent version of CMake is also required to build Otter itself.
+A recent version of CMake is also required to build Otter itself. Otter-OMPT requires a compiler [supporting OpenMP 5.0 and the OMPT interface](https://www.openmp.org/resources/openmp-compilers-tools/) in particular (LLVM-based compilers such as Intel's or Clang are recommended).
 
 ### Installing OTF2
 
