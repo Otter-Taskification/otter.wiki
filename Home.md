@@ -89,7 +89,7 @@ Additional configuration options are documented [here](Otter-CMake-Build-Options
 
     cmake --install .
 
-The installation path can be overridden with the `--prefix` option.
+The installation path can be overridden with the `--prefix` option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h`.
 
 ### Installing PyOtter
 
