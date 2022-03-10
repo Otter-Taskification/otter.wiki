@@ -82,7 +82,7 @@ To build the Otter-Serial and Otter-OMPT components, first obtain the latest ver
 Otter uses CMake to perform an out-of-source build:
 
     mkdir otter/build && cd otter/build
-    cmake -DCMAKE_C_COMPILER=clang ../
+    cmake ../
     cmake --build . 
 
 Additional configuration options are documented [here](Otter-CMake-Build-Options). To install Otter:
