@@ -45,7 +45,7 @@ See the [installation guide](Home/#installation-guide) for building & installing
 Tracing a target application `omp-demo` is as simple as:
 
 ```bash
-OMP_TOOL_LIBRARIES=<otter-install-prefix>/lib/libotter.so ./omp-demo
+OMP_TOOL_LIBRARIES=<otter-install-prefix>/lib/libotter-ompt.so ./omp-demo
 ```
 
 If everything is set up correctly, you should see output like this (depending on the specific OpenMP runtime you are using):
