@@ -1,4 +1,4 @@
-# [Home](https://github.com/Otter-Taskification/otter/wiki)
+# [Home](Home)
 
 About
 
