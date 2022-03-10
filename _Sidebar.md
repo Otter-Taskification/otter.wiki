@@ -2,7 +2,7 @@
 
 [Installing Pre-requisites](Home/#pre-requisites)
 
-[Building & Installing Otter](Home/#pre-requisites)
+[Building & Installing Otter](Home/#building-otter-serial-and-otter-ompt)
 
 [Issues, Questions and Feature Requests](Home/#issues-questions-and-feature-requests)
 
