@@ -40,38 +40,7 @@ The nodes of this graph represent the different OpenMP constructs that Otter can
 
 ## Getting Started
 
-<!-- ### Prerequisites
-
-The following dependencies should be installed before building Otter:
-
-- A recent version of a compiler supporting OMPT, such as Clang or Intel's one-API compilers.
-- [OTF2 v2.3](https://zenodo.org/record/4682684)
-- [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) -->
-
-### Building Otter
-
-<!-- To build the runtime tool and install post-processing python components:
-
-```bash
-git clone https://github.com/adamtuft/otter.git && cd otter
-git checkout dev
-mkdir build && cd build
-cmake -DCMAKE_C_COMPILER=clang \
-    -DCMAKE_INSTALL_PREFIX=<preferred-install-dir> \
-    -DOTF2_INCLUDE_DIR=<otf2-include-dir> \
-    -DOTF2_LIB_DIR=<otf2-library-dir> \
-    ../
-cmake --build . && cmake --install .
-pip install ../src/python/
-``` -->
-
-The `OTF2_INCLUDE_DIR` and `OTF2_LIB_DIR` arguments should point to the include and library directories for OTF2. The default values assumed by Otter are `/opt/otf2/include` and `/opt/otf2/lib`.
-
-To build several example OpenMP programs with which you can test Otter, set `WITH_EXAMPLES=ON`. You will need to also specify C++ and Fortran compilers which use the LLVM or Intel OpenMP library. **Note:** it is not advised to compile the examples with `gcc`/`gfortran` and then link them to `libomp` or `libiomp5` as this does not give access to the full range of runtime events needed by Otter. Doing this is likely to cause a corrupted trace to be created. For more details, see [this post](https://github.com/adamtuft/otter/issues/14#issuecomment-914156774).
-
-You can build tests by including `WITH_TESTS=ON`. These can be found in the `test` folder and executed with `ctest`.
-
-### Using Otter
+See the [installation guide](Home/#installation-guide) for building & installing Otter.
 
 Tracing a target application `omp-demo` is as simple as:
 
