@@ -45,18 +45,27 @@ A recent version of CMake is also required to build Otter itself.
 
 ### Installing OTF2
 
-Otter depends on [OTF2 v2.3](https://zenodo.org/record/4682684). Full installation instructions for OTF2 are included with the OTF2 source. For Otter's purposes, OTF2 should be compiled as a shared library and installed to a location specified by the user-supplied `OTF2_INSTALL_DIR` variable using the following commands:
+Otter depends on [OTF2 v2.3](https://zenodo.org/record/4682684). Full installation instructions for OTF2 are included with the OTF2 source. For Otter's purposes, OTF2 should be compiled as a shared library. The default installation location is `/opt/otf2` which can be overridden with the `--prefix` option. To build and install the OTF2 shared library and python package in the default location, run:
 
     wget https://zenodo.org/record/4682684/files/otf2-2.3.tar.gz
     tar -xzvf otf2-2.3.tar.gz && cd otf2-2.3
-    ./configure --enable-shared --prefix=${OTF2_INSTALL_DIR}
-    make && make install
+    ./configure --enable-shared
+    make && sudo make install
 
-This installation includes the OTF2 python package within the `OTF2_INSTALL_DIR` folder. For this package to be available to PyOtter, its directory must be added to the `PYTHONPATH` environment variable as follows:
+This installation places the OTF2 Python package at `lib/python3.8/site-packages/` within the OTF2 installation folder.
 
-    export PYTHONPATH=${PYTHONPATH}:${OTF2_INSTALL_DIR}/lib/python3.x/site-packages
+For the OTF2 package to be available to Python, the package installation directory must be added to the `PYTHONPATH` environment variable. For example, if the default installation path `/opt/otf2` was used:
 
-where `3.x` should be replaced with the python version in use. It is recommended to append this line to the user's `~/.bashrc` or equivalent.
+    export PYTHONPATH=${PYTHONPATH}:/opt/otf2/lib/python3.x/site-packages/
+
+Where `3.x` should be replaced with the python version in use. If a non-standard installation path was specified with the `--prefix` option, the same path should be appended to the `PYTHONPATH` environment variable. It is recommended to append this line to the user's `~/.bashrc` or equivalent.
+
+To check that the OTF2 package is available to Python:
+
+```
+$ python3 -c "import otf2;print(otf2.__file__)"
+/opt/otf2/lib/python3.8/site-packages/otf2/__init__.py
+```
 
 ### Installing `python-igraph`
 
