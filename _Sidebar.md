@@ -34,12 +34,8 @@ Post-processing
 
 # [Otter-OMPT](Otter-OMPT)
 
-<!-- ### Introduction
+[Example](Otter-OMPT/#example)
 
-### Tutorial
-
-### Examples
-
-[Fibonacci] -->
+[Getting Started](Otter-OMPT/#getting-started)
 
 # [PyOtter](PyOtter)
