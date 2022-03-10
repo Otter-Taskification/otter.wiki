@@ -82,23 +82,14 @@ To build the Otter-Serial and Otter-OMPT components, first obtain the latest ver
 Otter uses CMake to perform an out-of-source build:
 
     mkdir otter/build && cd otter/build
-    cmake -DCMAKE_C_COMPILER=clang \
-        -DCMAKE_INSTALL_PREFIX=<preferred-install-dir> \
-        -DOTF2_INCLUDE_DIR=<otf2-include-dir> \
-        -DOTF2_LIB_DIR=<otf2-library-dir> \
-        ../
+    cmake -DCMAKE_C_COMPILER=clang ../
     cmake --build . 
 
-This results in two shared libraries being created in `lib/`:
+Additional configuration options are documented [here](Otter-CMake-Build-Options). To install Otter:
 
-    $ ls lib/
-    libotter-ompt.so  libotter-serial.so
+    cmake --install .
 
-To install Otter:
-
-```
-cmake --install .
-```
+The installation path can be overridden with the `--prefix` option.
 
 ### Installing PyOtter
 
