@@ -71,7 +71,7 @@ int fib(int n) {
 
 The Otter API is defined in `otter-serial.h` which is installed at the same time as the Otter-Serial library.
 
-Before the API can be used it must be initialised with `otterTraceInitialise()` and it must be finalised with `otterTraceFinalise()` immediately before the program exits. All call to the API must occur between these initialisaion & finalisation calls. The API can therefore be initialised in this way:
+Before the API can be used it must be initialised with `otterTraceInitialise()` and it must be finalised with `otterTraceFinalise()` immediately before the program exits. All call to the API must occur between these initialisation & finalisation calls. The API can therefore be initialised in this way:
 
 ```c
 #include <otter-serial.h>
@@ -161,7 +161,7 @@ The program will report the location of the generated trace file:
 OTTER_TRACE_FOLDER=trace/otter_trace.[pid]
 ```
 
-# Examples
+## Examples
 
 [Fibonacci](Fibonacci)
 
