@@ -83,4 +83,4 @@ OTTER_TRACE_FOLDER=/home/adam/otter/trace/otter_trace.[pid]
 
 By default, Otter writes a trace to `trace/otter_trace.[pid]` - the location and name of the trace can be set with the `OTTER_TRACE_PATH` and `OTTER_TRACE_NAME` environment variables.
 
-###Next: [processing the trace with PyOtter](PyOtter).
+### Next: [processing the trace with PyOtter](PyOtter).
