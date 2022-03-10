@@ -1,6 +1,12 @@
 # [Home](Home)
 
-[Installation](Home/#installation-guide)
+[Installing Pre-requisites](Home/#pre-requisites)
+
+[Building & Installing Otter](Home/#pre-requisites)
+
+[Issues, Questions and Feature Requests](Home/#issues-questions-and-feature-requests)
+
+[Licence](LICENCE)
 
 Getting Started
 
