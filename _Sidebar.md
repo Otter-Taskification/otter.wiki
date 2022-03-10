@@ -10,27 +10,7 @@
 
 # [Otter-Serial](Otter-Serial)
 
-<!-- ### [Introduction](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial)
-
-[Overview](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#overview)
-
-[API Structure](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#api-structure)
-
-[Workflow](https://github.com/Otter-Taskification/otter/wiki/Otter-Serial#workflow) -->
-
-<!-- ### [Tutorial]()
-
-Pre-requisites
-
-Annotating Serial Code
-
-Compiling & Executing Annotated Program
-
-Post-processing
-
-### Examples
-
-[Fibonacci](https://github.com/Otter-Taskification/otter/wiki/A-Simple-Example:-Fibonacci) -->
+[Using Otter-Serial](Otter-Serial/#using-otter-serial)
 
 # [Otter-OMPT](Otter-OMPT)
 
