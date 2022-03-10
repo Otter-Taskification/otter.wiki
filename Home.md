@@ -73,7 +73,7 @@ The following command will install `python-igraph` v. 0.9.1 from the Python Pack
 
     pip install --user python-igraph==0.9.1
 
-### Building Otter-Serial and Otter-OMPT
+### Building \& Installing Otter
 
 To build the Otter-Serial and Otter-OMPT components, first obtain the latest version of the Otter repository:
 
