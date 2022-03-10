@@ -85,7 +85,7 @@ Otter uses CMake to perform an out-of-source build:
     cmake ../
     cmake --build . 
 
-Additional configuration options are documented [here](Otter-CMake-Build-Options). To install Otter:
+Additional configuration options are documented [here](Otter-CMake-Build-Options). In particular, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which supports OpenMP 5.0 and the OMPT interface (see [pre-requisites](#pre-requisites)). To install Otter:
 
     cmake --install .
 
