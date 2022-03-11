@@ -40,7 +40,7 @@ Otter has several pre-requisites which must be installed before Otter itself can
 
 - [OTF2 v2.3](https://zenodo.org/record/4682684) (required by all Otter components)
 - [`python-igraph` v0.9.1](https://pypi.org/project/python-igraph/0.9.1/) (required by PyOtter)
-- [`pandas`](https://pandas.pydata.org/) (required by PyOtter)
+<!-- - [`pandas`](https://pandas.pydata.org/) (required by PyOtter) -->
 - [Graphviz](https://graphviz.org/) (required by PyOtter)
 
 A recent version of CMake is also required to build Otter itself. Otter-OMPT requires a compiler [supporting OpenMP 5.0 and the OMPT interface](https://www.openmp.org/resources/openmp-compilers-tools/) in particular (LLVM-based compilers such as Intel's or Clang are recommended).
@@ -69,11 +69,11 @@ $ python3 -c "import otf2;print(otf2.__file__)"
 /opt/otf2/lib/python3.8/site-packages/otf2/__init__.py
 ```
 
-### Installing `python-igraph` and `pandas`
+### Installing `python-igraph`
 
-The following command will install `python-igraph` v. 0.9.1 and `pandas` for the user only:
+The following command will install `python-igraph` v. 0.9.1 for the user only:
 
-    pip install --user python-igraph==0.9.1 pandas
+    pip install --user python-igraph==0.9.1
 
 ### Installing Graphviz
 
