@@ -1,7 +1,23 @@
-The contents of the trace can be converted into a graph with:
+PyOtter is the visualisation & reporting tool for use with Otter trace data.
+
+## Pre-requisites
+
+See the [pre-requisites](Home/#pre-requisites) section for instructions on installing PyOtter dependencies.
+
+## Invoking PyOtter
+
+To process an Otter trace with PyOtter:
 
 ```bash
-python3 -m otter trace/otter_trace.[pid]/otter_trace.[pid].otf2 -o graph.dot
+python3 -m otter [-i | -o graph.dot | -r dir] anchorfile
 ```
 
-The graph, saved to `graph.dot`, can then be visualised using the `dot` command line tool included with [Graphviz](https://graphviz.org/) or a graph visualisation tool such as [yEd-Desktop or yEd-Live](https://www.yworks.com/\#products).
+The `anchorfile` argument should refer to the `.otf2` file created in the root folder of the recorded trace. 
+
+At least one of `-i`, `-o` and `-r` is required:
+
+- '`-i`' invokes Otter in interactive mode, which gives an interactive Python shell after processing the trace.
+- '`-o graph.dot`' writes a representation of the trace's execution graph to `graph.dot`.
+- '`-r dir`' writes a HTML report to the direrctory specified in the argument.
+
+Use `python3 -m otter --help` to see all available arguments.
