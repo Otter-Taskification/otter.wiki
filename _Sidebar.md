@@ -19,3 +19,5 @@
 [Getting Started](Otter-OMPT/#getting-started)
 
 # [PyOtter](PyOtter)
+
+# [Otter Environment Variables](Environment-Variables)
