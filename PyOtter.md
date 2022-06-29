@@ -13,18 +13,14 @@ To obtain the latest version of PyOtter:
 
 ## Invoking PyOtter
 
-To process an Otter trace with PyOtter:
+To process an Otter trace with pyotter and produce a report:
 
 ```bash
-python3 -m otter [-i | -o graph.dot | -r dir] anchorfile
+python3 -m otter path/to/anchor-file.otf2 --report my-report-name
 ```
 
-The `anchorfile` argument should refer to the `.otf2` file created in the root folder of the recorded trace. 
+This will create a folder `./my-report-name` containing the report output. If the folder already exists, pyotter will fail unless the `--force` option is specified.
 
-At least one of `-i`, `-o` and `-r` is required:
-
-- '`-i`' invokes Otter in interactive mode, which gives an interactive Python shell after processing the trace.
-- '`-o graph.dot`' writes a representation of the trace's execution graph to `graph.dot`.
-- '`-r dir`' writes a HTML report to the direrctory specified in the argument.
+The `--logdir` and `--loglevel` options control where log files are created and the verbosity of logging.
 
 Use `python3 -m otter --help` to see all available arguments.
