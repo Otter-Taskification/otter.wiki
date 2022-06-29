@@ -13,16 +13,17 @@ Before the API can be used it must be initialised with `otterTraceInitialise()` 
 The following pairs of functions exist for annotating the start and end of specific code regions:
 
 ```c
-void otterParallel[Begin|End](void);
-void otterTask[Begin|End](void);
-void otterTaskSingle[Begin|End](void);
-void otterLoop[Begin|End](void);
-void otterLoopIteration[Begin|End](void);
+void otterThreads[Begin|End](...);
+void otterTask[Begin|End](...);
+void otterLoop[Begin|End]();
+void otterLoopIteration[Begin|End]();
 ```
 
-The `otterSynchroniseChildTasks()` function specifies a task synchronisation constraint which synchronises all immediate child tasks of the innermost enclosing task or parallel region at that point. This is equivalent to the OpenMP `taskwait` barrier.
+The `otterSynchroniseTasks()` function specifies a task synchronisation constraint which synchronises all child or descendant tasks of the innermost enclosing task or parallel region at that point.
 
-The `otterSynchroniseDescendantTasks[Begin|End]()` functions may be used to annotate a region within which all descendant tasks of the innermost enclosing task or parallel region must be complete before execution can continue. This is equivalent to the OpenMP `taskgroup` construct.
+The `otterSynchroniseDescendantTasks[Begin|End]()` functions may be used to annotate a region within which all descendant tasks of the innermost enclosing task or parallel region must be complete before execution can continue. This is analogous to the OpenMP `taskgroup` construct.
+
+Some functions in the API require arguments specifying the location where they appear in source. The macro function `OTTER_SRC_ARGS()` can be inserted to substitute these arguments at compile-time.
 
 ## Using Otter-Serial
 
@@ -78,7 +79,7 @@ Before the API can be used it must be initialised with `otterTraceInitialise()` 
 
 int main(int argc, char *argv[]) {
 
-    otterTraceInitialise();
+    otterTraceInitialise(OTTER_SRC_ARGS());
 
     // Main body of program
     {
@@ -91,48 +92,48 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-Each section of code which is a candidate for parallelisation should be wrapped by calls to `otterParallel[Begin|end]()` e.g.
+Each section of code which is a candidate for parallelisation should be wrapped by calls to `otterThreads[Begin|end]()` e.g.
 
 ```c
-otterTraceInitialise();
-otterParallelBegin();
+otterTraceInitialise(OTTER_SRC_ARGS());
+otterThreadsBegin(OTTER_SRC_ARGS());
 {
     fibn = fib(n);
 }
-otterParallelEnd();
+otterThreadsEnd();
 otterTraceFinalise();
 ```
 
-Use `otterTaskSingle[Begin|End]()` to indicate code which can be considered as a task that must be executed by a single thread, such as the first call to `fib()` which begins the calculation:
+Use `otterTask[Begin|End]()` to indicate code which can be considered as a task, such as the first call to `fib()` which begins the calculation:
 
 ```c
-otterTraceInitialise();
-otterParallelBegin();
+otterTraceInitialise(OTTER_SRC_ARGS());
+otterThreadsBegin(OTTER_SRC_ARGS());
 {
-    otterTaskSingleBegin();
+    otterTaskBegin(OTTER_SRC_ARGS());
         fibn = fib(n);
-    otterTaskSingleEnd();
+    otterTaskEnd();
 }
-otterParallelEnd();
+otterThreadsEnd();
 otterTraceFinalise();
 ```
 
-Use `otterTask[Begin|End]()` to indicate code which can be considered as a task. In this example, each recursive call to `fib()` can be considered as a task. In addition, because there is an output dependency on `i` and `j`, each call to `fib()` must wait for the result of the tasks it spawns. This constraint is specified with `otterSynchroniseChildTasks()`:
+In this example, each recursive call to `fib()` can be considered as a task. In addition, because there is an output dependency on `i` and `j`, each call to `fib()` must wait for the result of the tasks it spawns. This constraint is specified with `otterSynchroniseTasks(otter_sync_children)`:
 
 ```c
 int fib(int n) {
     if (n<2) return n;
     int i, j;
 
-    otterTaskBegin();
+    otterTaskBegin(OTTER_SRC_ARGS());
         i = fib(n-1);
     otterTaskEnd();
 
-    otterTaskBegin();
+    otterTaskBegin(OTTER_SRC_ARGS());
         j = fib(n-2);
     otterTaskEnd();
 
-    otterSynchroniseChildTasks();
+    otterSynchroniseTasks(otter_sync_children);
     return i+j;
 }
 ```
