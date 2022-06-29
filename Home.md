@@ -87,7 +87,7 @@ sudo apt install graphviz
 
 To build the Otter-Serial and Otter-OMPT components, first obtain the latest version of the Otter repository:
 
-    git clone -b dev https://github.com/Otter-Taskification/otter.git
+    git clone --recurse-submodules -b dev https://github.com/Otter-Taskification/otter.git
 
 Otter uses CMake to perform an out-of-source build:
 
@@ -103,11 +103,15 @@ To build and install Otter:
     cmake --build . 
     cmake --install . [--prefix /path/to/install]
 
-The installation path can be overridden with the `--prefix` installation option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h`.
+The installation path can be overridden with the `--prefix` installation option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h` and the Fortran module `otter_serial.mod`.
 
 ### Installing PyOtter
 
-The latest version of PyOtter is obtained by running:
+If you cloned the main Otter repository with `--recurse-submodules` into `~/otter`, install PyOtter using:
+
+    pip install otter/modules/pyotter/
+
+Otherwise, the latest version of PyOtter is obtained by running:
 
     git clone -b dev https://github.com/Otter-Taskification/pyotter.git
     pip install pyotter/
