@@ -19,18 +19,18 @@ int main(int argc, char *argv[]) {
     int n = atoi(argv[1]);
     int fibn = 0;
 
-    otterTraceInitialise();
+    otterTraceInitialise(OTTER_SRC_ARGS());
 
     // start of a region we want to parallelise
-    otterParallelBegin();
+    otterThreadsBegin(OTTER_SRC_ARGS());
     {
         // a task that must be executed once
-        otterTaskSingleBegin();
+        otterTaskBegin(OTTER_SRC_ARGS());
             fibn = fib(n);
-        otterTaskSingleEnd();
+        otterTaskEnd();
     }
     // end of a region we want to parallelise
-    otterParallelEnd();
+    otterThreadsEnd();
 
     printf("f(%d) = %d\n", n, fibn);
 
@@ -44,17 +44,17 @@ int fib(int n) {
     int i, j;
 
     // a task
-    otterTaskBegin();
+    otterTaskBegin(OTTER_SRC_ARGS());
         i = fib(n-1);
     otterTaskEnd();
 
     // a task
-    otterTaskBegin();
+    otterTaskBegin(OTTER_SRC_ARGS());
         j = fib(n-2);
     otterTaskEnd();
 
     // child tasks of the enclosing tasks must synchronise here
-    otterSynchroniseChildTasks();
+    otterSynchroniseTasks(otter_sync_children);
 
     return i+j;
 }
