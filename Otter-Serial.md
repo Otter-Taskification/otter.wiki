@@ -6,9 +6,13 @@ As part of the [ExCALIBUR cross-cutting task parallelism research theme](https:/
 
 ## The Otter-Serial API
 
-The API exposes functionality for tracing the structure of a serial program.
+Doxygen documentation is available for the Otter-Serial API and can be generated from the root of the main Otter repository with
 
-Before the API can be used it must be initialised with `otterTraceInitialise()` and when tracing is complete it must be finalised with `otterTraceFinalise()`.
+    doxygen .config/doxygen.cfg
+
+The documentation's home page can then be found at `doxygen/html/index.html`.
+
+The API exposes functionality for tracing the structure of a serial program. Before the API can be used it must be initialised with `otterTraceInitialise()` and when tracing is complete it must be finalised with `otterTraceFinalise()`.
 
 The following pairs of functions exist for annotating the start and end of specific code regions:
 
