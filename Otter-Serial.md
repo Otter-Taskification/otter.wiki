@@ -29,6 +29,8 @@ The `otterSynchroniseDescendantTasks[Begin|End]()` functions may be used to anno
 
 Some functions in the API require arguments specifying the location where they appear in source. The macro function `OTTER_SRC_ARGS()` can be inserted to substitute these arguments at compile-time.
 
+A stub version of the Otter-Serial header, which provides stub/mock versions of the Otter-Serial API declarations, is available [here](https://github.com/Otter-Taskification/otter/blob/dev/include/otter/otter-serial-stub.h) for use by users of software which itself includes or uses Otter but does not require it's own users to install Otter. This file is placed into the public domain (see the license in that file).
+
 ## Using Otter-Serial
 
 This page explains how to use Otter to annotate and trace the structure of a simple [example program](Fibonacci) which calculates the nth Fibonacci number.
