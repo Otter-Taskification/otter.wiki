@@ -12,6 +12,7 @@ This wiki introduces the Otter toolset and explains how to use features above.
 
 The Otter toolset includes:
 
+- [**Otter-Task-Graph**](Otter-Task-Graph): an API and runtime library for annotating & tracing the task-graph of a (possibly parallel) target application.
 - [**Otter-Serial**](Otter-Serial): an API and runtime library for annotating & tracing the structure of a serial target application.
 <!-- -  in order to facilitate data-driven parallelisation of the target. -->
 - [**Otter-OMPT**](Otter-OMPT): an OMPT tool for non-invasive tracing of the loop/task-based structure of OpenMP 5.x programs.
@@ -103,7 +104,17 @@ To build and install Otter:
     cmake --build . 
     cmake --install . [--prefix /path/to/install]
 
-The installation path can be overridden with the `--prefix` installation option. This will install `libotter-ompt.so` and `libotter-serial.so` along with the public header `otter-serial.h` and the Fortran module `otter_serial.mod`.
+The installation path can be overridden with the `--prefix` installation option.
+
+The following artefacts will be installed in the specified directory:
+
+- `lib/libotter-task-graph.so`
+- `lib/libotter-ompt.so`
+- `lib/libotter-serial.so`
+- `include/otter/otter-task-graph.h`
+- `include/otter/otter-serial.h`
+- `include/otter/otter_serial.mod` (the FORTRAN wrapper for `otter-serial.h`)
+- `etc/modules/otter/otter` (to provide `module load otter` on machines which make use of modulefiles)
 
 ### Installing PyOtter
 
@@ -130,7 +141,7 @@ cmake --build . && cmake --install .
 
 ## Issues, Questions and Feature Requests
 
-For **Otter-Serial** or **Otter-OMPT**, please post [here](https://github.com/Otter-Taskification/otter/issues).
+For **Otter-Task-Graph**, **Otter-Serial** or **Otter-OMPT**, please post [here](https://github.com/Otter-Taskification/otter/issues).
 
 For **PyOtter**, please post [here](https://github.com/Otter-Taskification/pyotter/issues).
 
@@ -143,4 +154,4 @@ All rights reserved.
 
 ## Acknowledgements
 
-Otter was conceived and developed as the subject of a final project and dissertation for the the [Scientific Computing and Data Analysis MSc](https://miscada.phyip3.dur.ac.uk/) (MISCADA) at Durham University, UK. The author is grateful for the guidance and support of his supervisor Prof. Tobias Weinzierl and for the invaluable assistance provided by Dr. Holger Schulz.
+Otter's development started as the subject of a final project and dissertation for the the [Scientific Computing and Data Analysis MSc](https://miscada.phyip3.dur.ac.uk/) (MISCADA) at Durham University, UK. The current research is supported by EPSRC's Excalibur programme through its cross-cutting project EX20-9 *Exposing Parallelism: Task Parallelism* (Grant ESA 10 CDEL).

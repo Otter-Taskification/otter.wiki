@@ -6,3 +6,4 @@
 | `-DOTF2_INSTALL_DIR=[PATH]` | Location of OTF2 installation | `/opt/otf2` |
 | `-DWITH_EXAMPLES=[ON\|OFF]` | Build Otter with examples | `OFF` |
 | `-DWITH_TESTS=[ON\|OFF]` | Build tests | `OFF` |
+| `-DWITH_VALIDATION=[ON\|OFF]` | Build validation examples | `OFF` |
