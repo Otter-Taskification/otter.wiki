@@ -16,6 +16,8 @@ The `otterTaskBegin` function records the start of a task region and returns a h
 
 A call to `otterSynchroniseTasks` records that either the immediate child tasks or all descendant tasks of the task which encounters the call must be synchronised at this point.
 
+A stub version of `otter-task-graph.h`, which provides a stub version of the API, is installed alongside Otter-Task-Graph and is also available [here](https://github.com/Otter-Taskification/otter/blob/dev/include/otter/otter-task-graph-stub.h) for use by users of software which itself includes or uses Otter but does not require it's own users to install Otter. This file is placed into the public domain (see the license in that file).
+
 ## Using Otter-Task-Graph
 
 This page explains how to use Otter to annotate and trace the structure of a simple [example program](Fibonacci) which calculates the nth Fibonacci number.

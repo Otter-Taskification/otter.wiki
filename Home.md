@@ -112,6 +112,7 @@ The following artefacts will be installed in the specified directory:
 - `lib/libotter-ompt.so`
 - `lib/libotter-serial.so`
 - `include/otter/otter-task-graph.h`
+- `include/otter/otter-task-graph-stub.h` (for developers of software which may use Otter but who don't want to require it as a dependency for their users)
 - `include/otter/otter-serial.h`
 - `include/otter/otter_serial.mod` (the FORTRAN wrapper for `otter-serial.h`)
 - `etc/modules/otter/otter` (to provide `module load otter` on machines which make use of modulefiles)
