@@ -117,6 +117,22 @@ The following artefacts will be installed:
 
 - `etc/modulefiles/otter/otter` (to provide `module load otter` on machines which make use of modulefiles)
 
+### Using Otter 
+
+This section contains generic advice to help you set up your environment to use Otter.
+
+- It is **strognly recommended** that you install Otter before using it to annotate your application. This will ensure the necessary Otter headers and libraries are available when compiling your target application.
+
+- If you do a basic `cmake --install .` from your build directory, this should install Otter to a standard location on your system, and the Otter headers and libraries should be visible to your compiler by default.
+
+- If you do `cmake --install . --prefix=<installdir>` then you will need to tell your compiler where you have installed Otter when using it in your target application. Use `-I<installdir>/include` and `-L<installdir>/lib` arguments to add the relevant include and library paths. This is taken care of for you if you use the modulefile provided with Otter (see below).
+
+- To link against Otter, use `-lotter-task-graph`.
+
+#### Otter and module files
+
+Otter provides a modulefile at `<installdir>/etc/modulefiles/otter/otter` so that Otter can be used with `module load otter`. To use this modulefile, add it to your `MODULEPATH` e.g. with `module use --append <installdir>/etc/modulefiles/otter` The module file can be set to load Otter from a specific installation prefix using the `OTTER` environment variable i.e. `export OTTER=<installdir> && module load otter` will add the Otter installation under `<installdir>` to your environment. This should mean you don't need to pass `-I` and `-L` flags to your compiler (although you still need to pass `-lotter-task-graph`).
+
 ### Installing PyOtter
 
 The latest version of PyOtter is obtained by running:
