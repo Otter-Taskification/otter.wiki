@@ -147,7 +147,7 @@ int fib(int n) {
 The annoted program `fib.c` can be compiled with:
 
 ```
-clang fib.c -lotf2 -lotter-task-graph -o fib
+clang fib.c -lotter-task-graph -o fib
 ```
 
 Use `-L` to specify the installation directories for OTF2 and Otter-Task-Graph if these were not installed to a standard location.
