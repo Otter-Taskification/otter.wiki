@@ -1,61 +1,72 @@
-This is a simple example program for calculating the nth Fibonacci number annotated with the Otter API.
+This is a simple example program for calculating the nth Fibonacci number annotated with the Otter-Task-Graph API.
 
 ### Annotated Source Code
 
 ```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <otter-serial.h>
+#include <otter/otter-task-graph-user.h>
+
+static const char *fib_format = "fib(%d)";
 
 int fib(int n);
 
 int main(int argc, char *argv[]) {
 
-    if (argc != 2) {
-        fprintf(stderr, "usage: %s n\n", argv[0]);
-        return 1;
-    }
+  if (argc != 2) {
+    fprintf(stderr, "usage: %s n\n", argv[0]);
+    return 1;
+  }
 
-    int n = atoi(argv[1]);
-    int fibn = 0;
+  int n = atoi(argv[1]);
+  int fibn = 0;
 
-    otterTraceInitialise(OTTER_SRC_ARGS());
+  OTTER_INITIALISE();
 
-    // start of a region we want to parallelise
-    otterThreadsBegin(OTTER_SRC_ARGS());
-    {
-        // a task that must be executed once
-        otterTaskBegin(OTTER_SRC_ARGS());
-            fibn = fib(n);
-        otterTaskEnd();
-    }
-    // end of a region we want to parallelise
-    otterThreadsEnd();
+  char phase[256] = {0};
+  snprintf(&phase[0], 255, "calculate fib(%d)", n);
 
-    printf("f(%d) = %d\n", n, fibn);
+  OTTER_DECLARE_HANDLE(root);
+  OTTER_INIT_TASK(root, OTTER_NULL_TASK, 0, otter_add_to_pool, fib_format, n);
 
-    otterTraceFinalise();
+  OTTER_PHASE_BEGIN(phase);
+  OTTER_TASK_START(root);
+  fibn = fib(n);
+  OTTER_TASK_END(root);
+  OTTER_PHASE_END();
 
-    return 0;
+  OTTER_TASK_WAIT_FOR(OTTER_NULL_TASK, children);
+
+  printf("fib(%d) = %d\n", n, fibn);
+
+  OTTER_FINALISE();
+
+  printf("%s\n", phase);
+  return 0;
 }
 
 int fib(int n) {
-    if (n<2) return n;
-    int i, j;
+  if (n < 2)
+    return n;
+  int i, j;
 
-    // a task
-    otterTaskBegin(OTTER_SRC_ARGS());
-        i = fib(n-1);
-    otterTaskEnd();
+  OTTER_DECLARE_HANDLE(parent);
+  OTTER_REMOVE_FROM_POOL(parent, fib_format, n);
 
-    // a task
-    otterTaskBegin(OTTER_SRC_ARGS());
-        j = fib(n-2);
-    otterTaskEnd();
+  OTTER_DECLARE_HANDLE(child1);
+  OTTER_INIT_TASK(child1, parent, 0, otter_add_to_pool, fib_format, n - 1);
+  OTTER_TASK_START(child1);
+  i = fib(n - 1);
+  OTTER_TASK_END(child1);
 
-    // child tasks of the enclosing tasks must synchronise here
-    otterSynchroniseTasks(otter_sync_children);
+  OTTER_DECLARE_HANDLE(child2);
+  OTTER_INIT_TASK(child2, parent, 0, otter_add_to_pool, fib_format, n - 2);
+  OTTER_TASK_START(child2);
+  j = fib(n - 2);
+  OTTER_TASK_END(child2);
 
-    return i+j;
+  OTTER_TASK_WAIT_FOR(parent, children);
+
+  return i + j;
 }
 ```

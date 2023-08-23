@@ -13,14 +13,8 @@ To obtain the latest version of PyOtter:
 
 ## Invoking PyOtter
 
-To process an Otter trace with pyotter and produce a report:
+Instructions for using PyOtter are available with:
 
 ```bash
-python3 -m otter path/to/anchor-file.otf2 --report my-report-name
+python3 -m otter --help
 ```
-
-This will create a folder `./my-report-name` containing the report output. If the folder already exists, pyotter will fail unless the `--force` option is specified.
-
-The `--logdir` and `--loglevel` options control where log files are created and the verbosity of logging.
-
-Use `python3 -m otter --help` to see all available arguments.

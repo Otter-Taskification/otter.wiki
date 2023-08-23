@@ -6,17 +6,30 @@ As part of the [ExCALIBUR cross-cutting task parallelism research theme](https:/
 
 ## The Otter-Task-Graph API
 
-The API is exposed through `otter/otter-task-graph.h`.
+The user-facing API, which consists of a set of function-like macros, is provided by the `otter/otter-task-graph-user.h` header. See the documentation in that header for the canonical usage instructions. These instructions are summarised below.
 
-Before the API can be used it must be initialised with `otterTraceInitialise()` and when tracing is complete it must be finalised with `otterTraceFinalise()`.
+Before the API can be used it must be initialised with `OTTER_INITIALISE()` and when tracing is complete it must be finalised with `OTTER_FINALISE()`.
 
-Otter uses an `otter_task_context` handle to refer to instances of annotated tasks and the dependencies between them. These handles must be managed by the calling code in order to guarantee the integrity of the resulting trace.
+Otter uses opaque handles to refer to instances of annotated tasks and the dependencies between them. These handles must be managed by the calling code in order to guarantee the integrity of the resulting trace.
 
-The `otterTaskBegin` function records the start of a task region and returns a handle to the corresponding task. The same task is marked as complete when its handle is passed to `otterTaskEnd`.
+The table below highlights the macros used when annotating application code. For a full explanation, refer to the documentation in the header file. In all macros below, the `label, ...` arguments indicate a `printf`-like formatting string and corresponding arguments to be included in the formatted label.
 
-A call to `otterSynchroniseTasks` records that either the immediate child tasks or all descendant tasks of the task which encounters the call must be synchronised at this point.
+| Macro                                                    | Usage                                                                                                    |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `OTTER_DECLARE_HANDLE(new_task)`                         | Declare a task handle `new_task` in the current scope.                                                   |
+| `OTTER_INIT_TASK(task, parent, add_to_pool, label, ...)` | Initialise the handle `task` with a new task instance.                                                   |
+| `OTTER_ADD_TO_POOL(task, label, ...)`                    | Add a task handle to the task pool associated with the given label.                                      |
+| `OTTER_REMOVE_FROM_POOL(task, label, ...)`               | If one is available, remove a task from the task pool associated with the given label.                   |
+| `OTTER_BORROW_FROM_POOL(task, label, ...)`               | If one is available, borrow a task from the task pool associated with the given label.                   |
+| `OTTER_TASK_START(task)`                                 | Record the start of the code represented by the given task handle.                                       |
+| `OTTER_TASK_END(task)`                                   | Record the end of the code represented by the given task handle.                                         |
+| `OTTER_TASK_WAIT_FOR(task, mode)`                        | Records a barrier where the given task must wait until all prior child or descendant tasks are complete. |
+| `OTTER_PHASE_BEGIN(name)`                                | Start a new global algorithmic phase with the given name.                                                |
+| `OTTER_PHASE_END()`                                      | End the present global algorithmic phase.                                                                |
+| `OTTER_PHASE_SWITCH(name)`                               | End the present global algorithmic phase and immediately switch to another.                              |
 
-A stub version of `otter-task-graph.h`, which provides a stub version of the API, is installed alongside Otter-Task-Graph and is also available [here](https://github.com/Otter-Taskification/otter/blob/dev/include/otter/otter-task-graph-stub.h) for use by users of software which itself includes or uses Otter but does not require it's own users to install Otter. This file is placed into the public domain (see the license in that file).
+
+A stub version of `otter/otter-task-graph-user.h`, which provides a stub version of the API, is installed alongside Otter-Task-Graph and is also available [here](https://github.com/Otter-Taskification/otter/blob/dev/include/api/otter-task-graph/otter-task-graph-stub.h) for use by users of software which itself includes or uses Otter but does not require it's own users to install Otter. This file is placed into the public domain (see the license in that file).
 
 ## Using Otter-Task-Graph
 
@@ -63,57 +76,67 @@ int fib(int n) {
 
 ### 1. Annotate the target application
 
-Before the API can be used it must be initialised with `otterTraceInitialise()` and it must be finalised with `otterTraceFinalise()` immediately before the program exits. All call to the API must occur between these initialisation & finalisation calls. The API can therefore be initialised in this way:
+Before the API can be used it must be initialised with `OTTER_INITIALISE()` and it must be finalised with `OTTER_FINALISE()` immediately before the program exits. All call to the API must occur between these initialisation & finalisation calls. The API can therefore be initialised in this way:
 
 ```c
 #include <otter/otter-task-graph.h>
 
 int main(int argc, char *argv[]) {
 
-    otterTraceInitialise();
+    OTTER_INITIALISE();
 
     // Main body of program
     {
         fibn = fib(n);
     }
 
-    otterTraceFinalise();
+    OTTER_FINALISE();
 
     return 0;
 }
 ```
 
-Each section of code representing a potential task should be annotated with calls to `otterTask[Begin|end]()` e.g.
+Each section of code representing a potential task should be annotated with calls to `OTTER_TASK_[START|END]()` e.g.
 
 ```c
-otterTraceInitialise();
+OTTER_INITIALISE();
 {
-    otter_task_context *root = otterTaskBegin(OTTER_SRC_ARGS(), NULL);
+    OTTER_DECLARE_HANDLE(root)
+    OTTER_INIT_TASK(root, OTTER_NULL_TASK, otter_add_to_pool, "fib(%d)", n);
+    OTTER_TASK_START(root);
     fibn = fib(n);
-    otterTaskEnd(root);
+    OTTER_TASK_END(root);
 }
-otterTraceFinalise();
+OTTER_FINALISE();
 ```
 
-In this example, each recursive call to `fib()` can be considered as a task. In order to record parent-child links between these calls, it is necessary to modify the signature of `fib` to accept the handle of an enclosing task. In addition, because there is an output dependency on `i` and `j`, each call to `fib()` must wait for the result of the tasks it spawns. This constraint is specified with `otterSynchroniseTasks(..., otter_sync_children)`:
+In this example, each recursive call to `fib()` can be considered as a task. In order to record parent-child links between these calls, it is necessary to refer to the handle of an enclosing task. This is done with the `OTTER_REMOVE_FROM_POOL()` macro. Because there is an output dependency on `i` and `j`, each task representing a call to `fib()` must record a barrier for the result of the tasks it spawns. This constraint is specified with `OTTER_TASK_WAIT_FOR(parent, children)`:
 
 ```c
-int fib(int n, otter_task_context *parent) {
+int fib(int n) {
     if (n<2) return n;
     int i, j;
 
-    // indicate a task
-    otter_task_context *child_1 = otterTaskBegin(OTTER_SRC_ARGS(), parent);
-    i = fib(n-1, child_1);
-    otterTaskEnd(child_1);
+    // refer to the parent task
+    OTTER_DECLARE_HANDLE(parent);
+    OTTER_REMOVE_FROM_POOL(parent, "fib(%d)", n);
 
     // indicate a task
-    otter_task_context *child_2 = otterTaskBegin(OTTER_SRC_ARGS(), parent);
-    j = fib(n-2, child_2);
-    otterTaskEnd(child_2);
+    OTTER_DECLARE_HANDLE(child1);
+    OTTER_INIT_TASK(child1, parent, otter_add_to_pool, "fib(%d)", n - 1);
+    OTTER_TASK_START(child1);
+    i = fib(n - 1);
+    OTTER_TASK_END(child1);
+
+    // indicate a task
+    OTTER_DECLARE_HANDLE(child2);
+    OTTER_INIT_TASK(child2, parent, otter_add_to_pool, "fib(%d)", n - 2);
+    OTTER_TASK_START(child2);
+    j = fib(n - 2);
+    OTTER_TASK_END(child2);
 
     // Indicate a synchronisation constraint
-    otterSynchroniseTasks(parent, otter_sync_children);
+    OTTER_TASK_WAIT_FOR(parent, children);
 
     return i+j;
 }
@@ -127,7 +150,7 @@ The annoted program `fib.c` can be compiled with:
 clang fib.c -lotf2 -lotter-task-graph -o fib
 ```
 
-Use `-L` to specify the installation directories for OTF2 and Otter-Serial if these were not installed to a standard location.
+Use `-L` to specify the installation directories for OTF2 and Otter-Task-Graph if these were not installed to a standard location.
 
 ### 3. Obtain a trace
 
