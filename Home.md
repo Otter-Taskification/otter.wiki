@@ -34,14 +34,15 @@ Otter has several pre-requisites which must be installed before Otter itself can
 
 A recent version of CMake is also required to build Otter itself. Otter-OMPT requires a compiler [supporting OpenMP 5.0 and the OMPT interface](https://www.openmp.org/resources/openmp-compilers-tools/) in particular (LLVM-based compilers such as Intel's or Clang are recommended).
 
-### Installing OTF2
+### Installing OTF2 v2.3
 
-Otter depends on [OTF2 v2.3](https://zenodo.org/record/4682684). Full installation instructions for OTF2 are included with the OTF2 source. For Otter's purposes, OTF2 should be compiled as a shared library. The default installation location is `/opt/otf2` which can be overridden with the `--prefix` option to `./configure`. To build and install the OTF2 shared library in the default location, run:
+OTF2 v2.3 is available [here](https://zenodo.org/record/4682684). Full installation instructions for OTF2 are included with the OTF2 source. The default installation location of `/opt/otf2` can be overridden with the `--prefix` option to `./configure`. To download, build and install OTF2, run:
 
     wget https://zenodo.org/record/4682684/files/otf2-2.3.tar.gz
     tar -xzvf otf2-2.3.tar.gz && cd otf2-2.3
-    ./configure --enable-shared # --prefix=/path/to/install
-    make && make install
+    ./configure
+    make
+    make install
 
 The OTF2 Python package is available from `pip`:
 
@@ -81,9 +82,11 @@ Otter uses CMake to perform an out-of-source build:
     mkdir otter/build && cd otter/build
     cmake ../
 
-Additional configuration options are documented [here](Otter-CMake-Build-Options).
+By default, Otter checks for an OTF2 installation under `/opt/otf2`. If you installed OTF2 somewhere else, use `-DOTF2_INSTALL_DIR=<install-path>` to tell Otter where to look.
 
-If you want to build the OMPT plugin, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which supports OpenMP 5.0 and the OMPT interface (see [pre-requisites](#pre-requisites)). If OTF2 was installed to a non-default location, this should be specified with `-DOTF2_INSTALL_DIR=`.
+If you want to build the OMPT plugin, you should specify with `-DCMAKE_C_COMPILER=` a C compiler which supports OpenMP 5.0 and the OMPT interface (see [pre-requisites](#pre-requisites)).
+
+Additional configuration options are documented [here](Otter-CMake-Build-Options).
 
 To build and install Otter:
 
